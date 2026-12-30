@@ -1,0 +1,531 @@
+/* =================================
+   ESTILOS GENERALES
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(
+        145deg,
+        #071a36,
+        #123b68,
+        #426b98
+    );
+
+    font-family: Georgia, 'Times New Roman', serif;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+    color: white;
+}
+
+
+/* =================================
+   PORTADA
+================================= */
+
+.container {
+    width: 100%;
+    max-width: 430px;
+    text-align: center;
+}
+
+.small-text {
+    color: #d2e4f7;
+    letter-spacing: 3px;
+    font-size: 11px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-size: 32px;
+    font-weight: normal;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #d5e4f3;
+    font-size: 15px;
+    margin-bottom: 45px;
+}
+
+
+/* =================================
+   SOBRE
+================================= */
+
+.envelope-area {
+    position: relative;
+
+    width: 290px;
+    height: 195px;
+
+    margin: 0 auto 30px;
+
+    cursor: pointer;
+    perspective: 900px;
+}
+
+.envelope {
+    position: absolute;
+    bottom: 0;
+
+    width: 100%;
+    height: 155px;
+
+    background: #b6cde4;
+    border-radius: 5px;
+
+    box-shadow: 0 15px 35px #0005;
+}
+
+.envelope::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        135deg,
+        #d7e6f5,
+        #91b1d2
+    );
+
+    clip-path: polygon(
+        0 0,
+        50% 65%,
+        100% 0
+    );
+
+    z-index: 4;
+}
+
+.envelope::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: #8daecc;
+
+    clip-path: polygon(
+        0 100%,
+        50% 43%,
+        100% 100%
+    );
+
+    z-index: 3;
+}
+
+
+/* Papel que sale del sobre */
+
+.letter-preview {
+    position: absolute;
+
+    width: 85%;
+    height: 130px;
+
+    background: #fffdf8;
+
+    top: 15px;
+    left: 7.5%;
+
+    border-radius: 3px;
+
+    transition: transform 1s ease;
+
+    z-index: 2;
+}
+
+.letter-preview::after {
+    content: "Para Samuel";
+
+    color: #23466d;
+    font-size: 18px;
+
+    position: absolute;
+
+    top: 45%;
+    left: 0;
+    right: 0;
+}
+
+
+/* Parte superior del sobre */
+
+.flap {
+    position: absolute;
+
+    top: 0;
+
+    width: 100%;
+    height: 100px;
+
+    background: #d8e7f4;
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        50% 100%
+    );
+
+    transform-origin: top;
+
+    transition: transform 0.8s ease;
+
+    z-index: 5;
+}
+
+
+/* Sello del sobre */
+
+.seal {
+    position: absolute;
+
+    top: 76px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 43px;
+    height: 43px;
+
+    border-radius: 50%;
+
+    background: #193c68;
+
+    border: 2px solid #e7d6a6;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: #f7e9c7;
+    font-size: 20px;
+
+    z-index: 6;
+
+    transition: opacity .4s;
+}
+
+
+/* Animación del sobre */
+
+.envelope-area.open .flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope-area.open .letter-preview {
+    transform: translateY(-90px);
+}
+
+.envelope-area.open .seal {
+    opacity: 0;
+}
+
+
+/* =================================
+   INSTRUCCIONES Y BOTONES
+================================= */
+
+.instruction {
+    color: #e4edf8;
+
+    font-size: 13px;
+    letter-spacing: 1px;
+
+    margin-bottom: 25px;
+}
+
+.open-button {
+    background: #e5d5ad;
+    color: #17385e;
+
+    border: none;
+
+    padding: 14px 32px;
+
+    border-radius: 30px;
+
+    font-family: inherit;
+    font-size: 15px;
+
+    cursor: pointer;
+
+    transition: .3s;
+}
+
+.open-button:hover {
+    background: #fff1cf;
+    transform: scale(1.04);
+}
+
+.footer {
+    margin-top: 35px;
+
+    color: #c8d8e8;
+
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+
+/* =================================
+   PANTALLA DE LA CARTA
+================================= */
+
+.letter-screen {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+
+    z-index: 20;
+
+    background: #071a36ed;
+
+    overflow-y: auto;
+
+    padding: 25px 15px;
+
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.letter-screen.show {
+    display: flex;
+
+    animation: fadeIn .7s;
+}
+
+
+/* =================================
+   PAPEL DE LA CARTA
+================================= */
+
+.paper {
+    width: 100%;
+    max-width: 600px;
+
+    background: #fffdf8;
+
+    color: #263c55;
+
+    padding: 35px 27px;
+
+    border-radius: 5px;
+
+    box-shadow: 0 15px 50px #0006;
+
+    text-align: left;
+
+    animation: rise .8s ease;
+}
+
+
+/* Encabezado */
+
+.paper-top {
+    text-align: center;
+
+    border-bottom: 1px solid #d9cba9;
+
+    padding-bottom: 22px;
+    margin-bottom: 25px;
+}
+
+.paper-top span {
+    color: #9b8350;
+
+    letter-spacing: 3px;
+    font-size: 11px;
+}
+
+.paper-top h2 {
+    font-weight: normal;
+
+    font-size: 29px;
+
+    margin-top: 12px;
+
+    color: #193d67;
+}
+
+
+/* Fecha */
+
+.date {
+    text-align: right;
+
+    font-size: 12px;
+
+    color: #8a929b;
+
+    margin-bottom: 25px;
+}
+
+
+/* =================================
+   TEXTO DE LA CARTA
+================================= */
+
+.message {
+    font-size: 15px;
+
+    line-height: 1.9;
+
+    text-align: justify;
+}
+
+.message p {
+    margin-bottom: 20px;
+}
+
+
+/* =================================
+   DESPEDIDA
+================================= */
+
+.signature {
+    margin-top: 35px;
+
+    text-align: center;
+
+    color: #244c78;
+
+    font-size: 19px;
+
+    line-height: 1.8;
+}
+
+.signature span {
+    font-size: 13px;
+
+    color: #8b7957;
+}
+
+
+/* =================================
+   DEDICATORIA FINAL
+================================= */
+
+.special-ending {
+    margin-top: 35px;
+
+    padding: 25px 18px;
+
+    text-align: center;
+
+    color: #244c78;
+
+    background: #edf3f9;
+
+    border: 1px solid #d5dfeb;
+
+    border-radius: 5px;
+
+    font-size: 15px;
+
+    line-height: 1.9;
+
+    font-style: italic;
+}
+
+
+/* =================================
+   BOTÓN CERRAR
+================================= */
+
+.close-button {
+    display: block;
+
+    margin: 25px auto 0;
+
+    background: #193d67;
+
+    color: white;
+
+    border: none;
+
+    padding: 12px 25px;
+
+    border-radius: 25px;
+
+    cursor: pointer;
+
+    font-family: inherit;
+
+    transition: .3s;
+}
+
+.close-button:hover {
+    background: #315b89;
+    transform: scale(1.04);
+}
+
+
+/* =================================
+   ANIMACIONES
+================================= */
+
+@keyframes fadeIn {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+@keyframes rise {
+
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* =================================
+   ADAPTACIÓN PARA CELULARES
+================================= */
+
+@media (max-width: 380px) {
+
+    .envelope-area {
+        width: 260px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    .paper {
+        padding: 28px 20px;
+    }
+
+    .message {
+        font-size: 14px;
+    }
+
+}
